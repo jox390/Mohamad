@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حموو - باقات فودافون</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        @keyframes headerFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes buttonBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); } /* حركة اهتزاز خفيفة للأعلى */
+        }
+        @keyframes variableBgShift {
+            0% { background-color: rgba(228, 228, 231, 0.5); }
+            50% { background-color: rgba(254, 202, 202, 0.6); }
+            100% { background-color: rgba(228, 228, 231, 0.5); }
+        }
+        @keyframes variableBorderGlow {
+            0%, 100% { border-color: #dc2626; }
+            50% { border-color: #fca5a5; }
+        }
+        .animate-header {
+            animation: headerFloat 3s ease-in-out infinite;
+        }
+        .service-card {
+            background-color: #18181b; /* Zinc-900 */
+            color: rgb(134, 133, 125);
+        }
+        header {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .bounce-button {
+            animation: buttonBounce 2s ease-in-out infinite; /* تطبيق الحركة على الأزرار */
+        }
+        .variable-section-glow {
+            animation: variableBgShift 5s infinite ease-in-out;
+        }
+        .variable-card-glow {
+            animation: variableBorderGlow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#fcfaf2] text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-black text-white shadow-lg border-b-2 border-red-600 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center animate-header">
+            <h1 class="text-2xl font-bold text-red-600">حموو</h1>
+            <nav>
+                <ul class="flex space-x-reverse space-x-4">
+                    <li><a href="#" class="hover:underline">الرئيسية</a></li>
+                    <li><a href="#packages" class="hover:underline">الباقات</a></li>
+                    <li><a href="#variable-offers" class="hover:underline">العروض المتغيرة</a></li>
+                    <li><a href="#contact" class="hover:underline">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-black text-white py-20 text-center relative overflow-hidden">
+        <canvas id="particleCanvas" class="absolute inset-0 z-0"></canvas>
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] z-10"></div>
+        <div class="container mx-auto px-4 relative z-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 text-red-600">أفضل عروض فودافون فليكس</h2>
+            <p class="text-xl mb-8">تجديد باقات فليكس بأفضل الأسعار وأسرع خدمة تحويل.</p>
+            <a href="#packages" class="bg-red-600 text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-red-700 transition shadow-lg shadow-red-600/20">تصفح العروض الآن</a>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 container mx-auto px-4">
+        <h3 class="text-3xl font-bold text-center mb-12">باقات التجديد المتاحة</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Package 1 -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition">
+                <h4 class="text-2xl font-bold mb-4 text-center">باقة 5200 فليكس</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">90 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center">
+                    <li>تجديد فوري</li>
+                    <li>أقل سعر في السوق</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone1" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass1" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass1')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('5200 فليكس', '90', '1')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition bounce-button">اطلب الآن</button>
+            </div>
+
+            <!-- Package 2 (Highlighted) -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition relative ring-2 ring-red-600">
+                <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-red-600 text-white px-4 py-1 rounded-full text-sm font-bold">الأكثر طلباً</span>
+                <h4 class="text-2xl font-bold mb-4 text-center">باقة 22000 فليكس</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">300 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center">
+                    <li>تجديد فوري</li>
+                    <li>أكبر عدد فليكسات</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone2" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass2" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass2')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('22000 فليكس', '300', '2')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition shadow-lg bounce-button">اطلب الآن</button>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition">
+                <h4 class="text-2xl font-bold mb-4 text-center">باقة 10400 فليكس</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">150 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center">
+                    <li>تجديد فوري</li>
+                    <li>باقة اقتصادية</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone3" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass3" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass3')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('10400 فليكس', '150', '3')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition bounce-button">اطلب الآن</button>
+            </div>
+
+            <!-- Package 4: New Mandatory 14 Piaster Service -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition">
+                <h4 class="text-2xl font-bold mb-4 text-center">تحويل إلى أنظمة فودافون قديمة</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">10 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center">
+                    <li>تحويل الخط إجبارياً</li>
+                    <li>توفير في الرصيد</li>
+                    <li>تفعيل فوري</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone4" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass4" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass4')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('تحويل إلى أنظمة قديمة', '10', '4')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition shadow-md bounce-button">اطلب الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variable Offers Section -->
+    <section id="variable-offers" class="py-16 bg-zinc-200/50 container mx-auto px-4 rounded-3xl mb-16 shadow-inner variable-section-glow">
+        <h3 class="text-3xl font-bold text-center mb-2 text-red-600">العروض المتغيرة</h3>
+        <p class="text-center text-zinc-700 mb-12 font-bold animate-pulse">⚠️ هذه العروض صالحة لمدة 24 ساعة فقط - اطلب الآن قبل انتهاء الوقت!</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Offer 1 -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition variable-card-glow relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">ينتهي خلال 24س</div>
+                <h4 class="text-2xl font-bold mb-4 text-center">باقة 5200 فليكس</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">70 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center text-gray-300">
+                    <li>تجديد فوري</li>
+                    <li>عرض خاص وحصري</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone5" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass5" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass5')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('باقة 5200 فليكس', '70', '5')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition bounce-button">اطلب العرض</button>
+            </div>
+
+            <!-- Offer 2 -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition variable-card-glow relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">ينتهي خلال 24س</div>
+                <h4 class="text-2xl font-bold mb-4 text-center">باقة 10400 فليكس</h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">150 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center text-gray-300">
+                    <li>تجديد فوري</li>
+                    <li>باقة اقتصادية مميزة</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone6" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass6" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass6')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('باقة 10400 فليكس', '150', '6')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition bounce-button">اطلب العرض</button>
+            </div>
+
+            <!-- Offer 3 -->
+            <div class="service-card p-8 rounded-2xl shadow-xl border-t-4 border-red-600 transform hover:scale-105 transition variable-card-glow relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">ينتهي خلال 24س</div>
+                <h4 class="text-2xl font-bold mb-4 text-center">عرض نظام قديم </h4>
+                <p class="text-4xl font-bold text-red-600 text-center mb-6">1 ج.م</p>
+                <ul class="mb-8 space-y-2 text-center text-gray-300">
+                    <li>تغيير نظام فليكس قديم</li>
+                    <li>تفعيل يدوي سريع</li>
+                </ul>
+                <div class="space-y-3 mb-4">
+                    <input type="tel" id="phone7" placeholder="رقم الموبايل (010...)" maxlength="11" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none">
+                    <div class="relative">
+                        <input type="password" id="pass7" placeholder="كلمة سر أنا فودافون" class="w-full p-2 border border-zinc-700 bg-zinc-800 text-white rounded text-right focus:ring-2 focus:ring-red-600 outline-none pl-10">
+                        <button type="button" onclick="togglePassword('pass7')" class="absolute inset-y-0 left-0 flex items-center px-3 text-gray-400 hover:text-red-600 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button onclick="sendOrder('عرض نظام قديم', '1', '7')" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition bounce-button">اطلب العرض</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-black text-white py-12 border-t-2 border-red-600">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold mb-4 text-red-600">تواصل معنا لتفعيل الباقة</h3>
+            <p class="mb-6">يمكنك التواصل معنا عبر الواتساب لإرسال الرصيد وتفعيل الخدمة فوراً.</p>
+            <div class="flex justify-center space-x-reverse space-x-6 mb-8">
+                <a href="https://wa.me/201004491531" target="_blank" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg font-bold transition">واتساب</a>
+                <a href="tel:01004491531" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-bold transition">اتصال</a>
+            </div>
+            <p class="text-gray-500">&copy; 2024 حموو. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        function sendOrder(packageName, price, id) {
+            const phone = document.getElementById('phone' + id).value;
+            const pass = document.getElementById('pass' + id).value;
+            const myWhatsApp = "201004491531"; // رقم الواتساب الخاص بك
+
+            if (!phone || !pass) {
+                alert("يرجى إدخال رقم الهاتف وكلمة السر أولاً");
+                return;
+            }
+            
+            const phoneRegex = /^010\d{8}$/;
+            if (!phoneRegex.test(phone)) {
+                alert("يرجى إدخال رقم فودافون صحيح (يجب أن يبدأ بـ 010 ويتكون من 11 رقم)");
+                return;
+            }
+
+            const message = `طلب جديد من حموو %0A---%0A📦 الخدمة: ${packageName}%0A💰 السعر: ${price}%0A📱 رقم العميل: ${phone}%0A🔑 كلمة السر: ${pass}`;
+            
+            window.open(`https://wa.me/${myWhatsApp}?text=${message}`, '_blank');
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        // Header Scroll Logic
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.style.transform = 'translateY(-100%)';
+                header.style.opacity = '0';
+            } else {
+                header.style.transform = 'translateY(0)';
+                header.style.opacity = '1';
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // Particle Background Logic
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            if (canvas) {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(220, 38, 38, 0.4)'; // لون أحمر شفاف
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            for (let i = 0; i < 60; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animate();
+    </script>
+</body>
+</html>
