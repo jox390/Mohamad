@@ -27,6 +27,14 @@
             0%, 100% { border-color: #dc2626; }
             50% { border-color: #fca5a5; }
         }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-green 2s infinite;
+        }
         .animate-header {
             animation: headerFloat 3s ease-in-out infinite;
         }
@@ -267,6 +275,10 @@
                 <a href="tel:01004491531" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-bold transition">اتصال</a>
             </div>
             <p class="text-gray-500">&copy; 2024 حموو. جميع الحقوق محفوظة.</p>
+            <p class="text-gray-600 mt-4 text-sm flex flex-wrap items-center justify-center gap-3">
+                تم التصميم بواسطة <span class="text-red-600 font-bold mx-1">مبرمج جوكس</span> | للتواصل: 
+                <a href="https://wa.me/201061854695" target="_blank" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg font-bold transition text-white shadow-lg shadow-green-900/20 whatsapp-pulse">واتساب</a>
+            </p>
         </div>
     </footer>
 
